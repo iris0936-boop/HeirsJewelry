@@ -94,6 +94,14 @@ export const DIAMOND_METAFIELD_KEYS = [
   "lab",
   "certificate",
   "measurements",
+  "polish",
+  "symmetry",
+  "fluorescence",
+  "table",
+  "depth",
+  "girdle",
+  "crown_angle",
+  "pavilion_angle",
 ] as const;
 
 const PRODUCTS_QUERY = /* GraphQL */ `

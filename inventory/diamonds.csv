@@ -1,19 +1,20 @@
-sku,origin,shape,carat,cut,color,clarity,price,lab,certificate,measurements,images,description,available
-RD-1001,Natural,Round,1.02,Ideal,F,VS1,6850,GIA,GIA 2234567890,6.45 x 6.48 x 3.98 mm,,Exceptionally bright round brilliant with hearts-and-arrows symmetry.,yes
-OV-1002,Natural,Oval,1.51,Excellent,G,VS2,8400,GIA,,8.92 x 6.21 x 3.85 mm,,Elongated oval with minimal bow-tie and lively faceting.,yes
-CU-1003,Natural,Cushion,2.03,Excellent,H,SI1,11200,GIA,,,,"Soft, pillowy cushion with crushed-ice sparkle.",yes
-EM-1004,Natural,Emerald,1.20,Very Good,E,VVS2,7100,GIA,,,,"Step-cut emerald with long, elegant hall-of-mirrors flashes.",yes
-PR-1005,Natural,Princess,0.91,Ideal,D,IF,5900,AGS,,,,,yes
-PE-1006,Natural,Pear,1.35,Excellent,F,VS1,7650,GIA,,,,,yes
-RA-1007,Natural,Radiant,1.75,Very Good,I,VS2,6300,IGI,,,,,yes
-MQ-1008,Natural,Marquise,1.10,Good,J,SI2,2900,IGI,,,,,yes
-RD-1009,Natural,Round,2.50,Ideal,E,VVS1,32000,GIA,,,,"A true statement stone. Triple excellent, no fluorescence.",yes
-RD-1010,Natural,Round,0.72,Excellent,G,VS2,2400,GIA,,,,,yes
-OV-1011,Natural,Oval,2.20,Excellent,F,VS1,19800,GIA,,,,,yes
-CU-1012,Natural,Cushion,1.05,Very Good,H,VS2,4100,GIA,,,,,sold
-HT-1013,Natural,Heart,1.01,Very Good,K,SI1,3200,GIA,,,,Warm-toned heart that looks beautiful in yellow gold.,yes
-LG-2001,Lab Grown,Round,2.01,Ideal,E,VVS2,2900,IGI,IGI LG612345678,8.10 x 8.14 x 4.95 mm,,Lab-grown round with the same optics as a top natural stone at a fraction of the price.,yes
-LG-2002,Lab Grown,Oval,3.05,Excellent,F,VS1,4600,IGI,,,,,yes
-LG-2003,Lab Grown,Emerald,2.52,Excellent,G,VS1,3800,IGI,,,,,yes
-LG-2004,Lab Grown,Heart,1.50,Excellent,E,VS2,2100,GIA,,,,,yes
-LG-2005,Lab Grown,Cushion,2.20,Ideal,D,VVS1,3900,IGI,,,,,yes
+sku,origin,shape,carat,cut,color,clarity,price,lab,certificate,measurements,polish,symmetry,fluorescence,table,depth,girdle,crown_angle,pavilion_angle,images,description,available
+RD-1001,Natural,Round,1.02,Ideal,F,VS1,6850,GIA,GIA 2234567890,6.45 x 6.48 x 3.98 mm,Excellent,Excellent,None,57,61.6,Medium to Slightly Thick,34.5,40.8,,Exceptionally bright round brilliant with hearts-and-arrows symmetry.,yes
+OV-1002,Natural,Oval,1.51,Excellent,G,VS2,8400,GIA,,8.92 x 6.21 x 3.85 mm,Excellent,Very Good,Faint,58,62.0,Thin to Medium,,,,Elongated oval with minimal bow-tie and lively faceting.,yes
+CU-1003,Natural,Cushion,2.03,Excellent,H,SI1,11200,GIA,,7.62 x 7.05 x 4.80 mm,Very Good,Very Good,None,64,68.1,Medium to Thick,,,,"Soft, pillowy cushion with crushed-ice sparkle.",yes
+EM-1004,Natural,Emerald,1.20,Very Good,E,VVS2,7100,GIA,,7.10 x 5.05 x 3.40 mm,Excellent,Excellent,None,66,67.3,Slightly Thick,,,,"Step-cut emerald with long, elegant hall-of-mirrors flashes.",yes
+PR-1005,Natural,Princess,0.91,Ideal,D,IF,5900,AGS,,5.55 x 5.50 x 3.98 mm,Excellent,Excellent,None,70,72.3,Medium,,,,,yes
+PE-1006,Natural,Pear,1.35,Excellent,F,VS1,7650,GIA,,9.60 x 6.20 x 3.85 mm,Very Good,Very Good,Medium,59,62.1,Thin to Slightly Thick,,,,,yes
+RA-1007,Natural,Radiant,1.75,Very Good,I,VS2,6300,IGI,,7.80 x 6.20 x 4.15 mm,Very Good,Good,Faint,68,66.9,Medium to Thick,,,,,yes
+MQ-1008,Natural,Marquise,1.10,Good,J,SI2,2900,IGI,,12.10 x 5.90 x 3.70 mm,Good,Good,Strong,58,62.7,Thick,,,,,yes
+RD-1009,Natural,Round,2.50,Ideal,E,VVS1,32000,GIA,,8.75 x 8.79 x 5.42 mm,Excellent,Excellent,None,56,61.8,Medium,34.0,40.7,,"A true statement stone. Triple excellent, no fluorescence.",yes
+RD-1010,Natural,Round,0.72,Excellent,G,VS2,2400,GIA,,5.78 x 5.81 x 3.55 mm,Excellent,Very Good,Faint,58,61.2,Thin to Medium,35.0,40.9,,,yes
+OV-1011,Natural,Oval,2.20,Excellent,F,VS1,19800,GIA,,10.12 x 7.08 x 4.38 mm,Excellent,Excellent,None,57,61.9,Medium,,,,,yes
+CU-1012,Natural,Cushion,1.05,Very Good,H,VS2,4100,GIA,,6.05 x 5.90 x 3.95 mm,Very Good,Good,None,62,66.5,Slightly Thick,,,,,sold
+HT-1013,Natural,Heart,1.01,Very Good,K,SI1,3200,GIA,,6.60 x 7.55 x 4.35 mm,Very Good,Very Good,Medium,60,57.6,Medium to Thick,,,,Warm-toned heart that looks beautiful in yellow gold.,yes
+LG-2001,Lab Grown,Round,2.01,Ideal,E,VVS2,2900,IGI,IGI LG612345678,8.10 x 8.14 x 4.95 mm,Excellent,Excellent,None,57,61.0,Medium to Slightly Thick,34.8,40.6,,Lab-grown round with the same optics as a top natural stone at a fraction of the price.,yes
+LG-2002,Lab Grown,Oval,3.05,Excellent,F,VS1,4600,IGI,,11.20 x 7.70 x 4.82 mm,Excellent,Excellent,None,59,62.6,Medium,,,,,yes
+LG-2003,Lab Grown,Emerald,2.52,Excellent,G,VS1,3800,IGI,,9.20 x 6.60 x 4.40 mm,Excellent,Very Good,None,65,66.7,Slightly Thick,,,,,yes
+LG-2004,Lab Grown,Heart,1.50,Excellent,E,VS2,2100,GIA,,7.25 x 8.30 x 4.85 mm,Excellent,Excellent,None,59,58.4,Medium to Slightly Thick,,,,,yes
+LG-2005,Lab Grown,Cushion,2.20,Ideal,D,VVS1,3900,IGI,,7.90 x 7.60 x 5.20 mm,Excellent,Excellent,None,63,68.4,Medium,,,,,yes
+AS-1014,Natural,Asscher,1.30,Excellent,F,VS1,8200,GIA,,6.40 x 6.35 x 4.30 mm,Excellent,Excellent,None,64,67.7,Medium to Slightly Thick,,,,"Square step cut with deep, windmill-pattern facets.",yes

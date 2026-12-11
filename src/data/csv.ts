@@ -1,7 +1,7 @@
 /**
  * Minimal CSV parser (RFC 4180): handles quoted fields, escaped quotes (""),
  * commas and newlines inside quotes, and CRLF line endings.
- * Returns one object per data row, keyed by lower-cased, trimmed header names.
+ * Returns one object per data row, keyed by lower-cased, trimmed header names (spaces become underscores).
  */
 export function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = [];
@@ -48,7 +48,8 @@ export function parseCsv(text: string): Record<string, string>[] {
   const nonEmpty = rows.filter((r) => r.some((cell) => cell.trim() !== ""));
   if (nonEmpty.length === 0) return [];
 
-  const headers = nonEmpty[0].map((h) => h.trim().toLowerCase());
+  // "Crown Angle" and "crown-angle" both become "crown_angle".
+  const headers = nonEmpty[0].map((h) => h.trim().toLowerCase().replace(/[\s-]+/g, "_"));
   return nonEmpty.slice(1).map((r) => {
     const obj: Record<string, string> = {};
     headers.forEach((h, i) => {

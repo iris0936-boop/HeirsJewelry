@@ -8,7 +8,20 @@ import path from "node:path";
 import { cache } from "react";
 import { getProductsByType, shopifyConfigured, type ShopifyProduct } from "@/lib/shopify";
 import { parseCsv } from "./csv";
-import { CLARITIES, COLORS, CUTS, LABS, SHAPES, type Diamond, type Origin } from "./diamond-types";
+import {
+  CLARITIES,
+  COLORS,
+  CUTS,
+  FINISH_GRADES,
+  FLUORESCENCES,
+  GIRDLES,
+  LABS,
+  SHAPES,
+  type Diamond,
+  type Fluorescence,
+  type Girdle,
+  type Origin,
+} from "./diamond-types";
 
 // Re-export so server components can import everything from one place.
 export * from "./diamond-types";
@@ -40,6 +53,74 @@ function toOrigin(value: string): Origin | undefined {
 function pick<T extends string>(value: string, options: readonly T[]): T | undefined {
   const v = value.trim().toLowerCase().replace(/\s+/g, " ");
   return options.find((o) => o.toLowerCase() === v);
+}
+
+/** Polish/symmetry. Accepts full names and lab abbreviations (EX, VG, G). */
+function toFinish(value: string) {
+  const v = value.trim().toUpperCase().replace(/\./g, "");
+  const abbr: Record<string, string> = { EX: "Excellent", X: "Excellent", VG: "Very Good", G: "Good", GD: "Good" };
+  return pick(abbr[v] ?? value, FINISH_GRADES);
+}
+
+/** Accepts None, Faint, Medium, Strong, Very Strong and abbreviations (NON, FNT, MED, STG, VST). */
+function toFluorescence(value: string): Fluorescence | undefined {
+  const v = value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z ]/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/ (blue|yellow|white|green|orange)$/, ""); // "Medium Blue" → "medium"
+  const map: Record<string, Fluorescence> = {
+    none: "None", non: "None", n: "None", negligible: "None", nil: "None",
+    faint: "Faint", fnt: "Faint", f: "Faint", slight: "Faint", "very slight": "Faint",
+    medium: "Medium", med: "Medium", m: "Medium",
+    strong: "Strong", stg: "Strong", stn: "Strong", s: "Strong",
+    "very strong": "Very Strong", vst: "Very Strong", vstg: "Very Strong", vs: "Very Strong",
+  };
+  return map[v] ?? pick(value, FLUORESCENCES);
+}
+
+/** One girdle word or abbreviation (e.g. "STK", "Slightly Thick", "Med"). */
+function toGirdleGrade(value: string): Girdle | undefined {
+  const v = value.trim().toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ");
+  const map: Record<string, Girdle> = {
+    etn: "Extremely Thin", xtn: "Extremely Thin", "ext thin": "Extremely Thin", "extremely thin": "Extremely Thin",
+    vtn: "Very Thin", "very thin": "Very Thin",
+    tn: "Thin", thn: "Thin", thin: "Thin",
+    m: "Medium", med: "Medium", medium: "Medium",
+    stk: "Slightly Thick", "sl thick": "Slightly Thick", "sli thick": "Slightly Thick", "slightly thick": "Slightly Thick",
+    tk: "Thick", thk: "Thick", thick: "Thick",
+    vtk: "Very Thick", "very thick": "Very Thick",
+    etk: "Extremely Thick", xtk: "Extremely Thick", "ext thick": "Extremely Thick", "extremely thick": "Extremely Thick",
+  };
+  return map[v];
+}
+
+/** "Medium to Slightly Thick", "M-STK", "Thin" → every grade in that range. */
+function toGirdle(value: string): Girdle[] | undefined {
+  const parts = value.split(/\s+to\s+|\s*[-–/]\s*/i).map(toGirdleGrade);
+  if (parts.length === 0 || parts.some((p) => p === undefined)) return undefined;
+  const idx = (parts as Girdle[]).map((p) => GIRDLES.indexOf(p));
+  return GIRDLES.slice(Math.min(...idx), Math.max(...idx) + 1);
+}
+
+/** Percent or degrees, e.g. "61.8", "61.8%", "34.5°". */
+function toMeasure(value: string): number | undefined {
+  return toNumber(value.replace(/[%°]/g, ""));
+}
+
+/** "6.45 x 6.48 x 3.98 mm" or "6.45-6.48x3.98" → length (longer side), width, height and L/W ratio. */
+function parseMeasurements(value: string | undefined) {
+  const nums = (value ?? "").match(/\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+  if (nums.length < 2 || nums.some((n) => !(n > 0))) return {};
+  const length = Math.max(nums[0], nums[1]);
+  const width = Math.min(nums[0], nums[1]);
+  return {
+    length,
+    width,
+    height: nums[2],
+    lwRatio: Math.round((length / width) * 100) / 100,
+  };
 }
 
 function toBool(value: string): boolean {
@@ -76,6 +157,7 @@ function rowToDiamond(
     return value;
   }
 
+  const measurements = row.measurements?.trim() || undefined;
   const rawOrigin = row.origin ?? row.type ?? "";
   const origin = toOrigin(rawOrigin);
   if (!origin) warnings.push(`unrecognized origin "${rawOrigin}" (use Natural or Lab Grown), showing as Natural`);
@@ -94,7 +176,16 @@ function rowToDiamond(
       clarity: optional("clarity", (v) => pick(v, CLARITIES), CLARITIES.join(", ")),
       lab: optional("lab", (v) => pick(v, LABS), LABS.join(", ")),
       certificate: row.certificate?.trim() || undefined,
-      measurements: row.measurements?.trim() || undefined,
+      measurements,
+      ...parseMeasurements(measurements),
+      polish: optional("polish", toFinish, FINISH_GRADES.join(", ")),
+      symmetry: optional("symmetry", toFinish, FINISH_GRADES.join(", ")),
+      fluorescence: optional("fluorescence", toFluorescence, FLUORESCENCES.join(", ")),
+      table: optional("table", toMeasure, "percent, e.g. 57"),
+      depth: optional("depth", toMeasure, "percent, e.g. 61.8"),
+      girdle: optional("girdle", toGirdle, "e.g. Medium to Slightly Thick"),
+      crownAngle: optional("crown_angle", toMeasure, "degrees, e.g. 34.5"),
+      pavilionAngle: optional("pavilion_angle", toMeasure, "degrees, e.g. 40.8"),
       description: row.description?.trim() || undefined,
       images: (row.images ?? "")
         .split("|")
@@ -142,6 +233,14 @@ function shopifyProductToRow(p: ShopifyProduct): { row: Record<string, string>; 
       lab: meta.lab ?? "",
       certificate: meta.certificate ?? "",
       measurements: meta.measurements ?? "",
+      polish: meta.polish ?? "",
+      symmetry: meta.symmetry ?? "",
+      fluorescence: meta.fluorescence ?? "",
+      table: meta.table ?? "",
+      depth: meta.depth ?? "",
+      girdle: meta.girdle ?? "",
+      crown_angle: meta.crown_angle ?? "",
+      pavilion_angle: meta.pavilion_angle ?? "",
       price: variant?.price.amount ?? "",
       images: p.images.nodes.map((i) => i.url).join("|"),
       description: p.description,

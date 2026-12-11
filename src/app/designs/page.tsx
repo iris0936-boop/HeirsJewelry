@@ -1,9 +1,18 @@
 import { DesignGallery } from "@/components/DesignGallery";
-import { designs } from "@/data/designs";
+import { DESIGN_CATEGORIES, designs, type DesignCategory } from "@/data/designs";
 
 export const metadata = { title: "Designs | Heir’s Jewelry" };
 
-export default function DesignsPage() {
+export default async function DesignsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category } = await searchParams;
+  const initialCategory = DESIGN_CATEGORIES.includes(category as DesignCategory)
+    ? (category as DesignCategory)
+    : "All";
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <div className="mb-10">
@@ -13,7 +22,7 @@ export default function DesignsPage() {
           your own design.
         </p>
       </div>
-      <DesignGallery designs={designs} />
+      <DesignGallery designs={designs} initialCategory={initialCategory} />
     </div>
   );
 }

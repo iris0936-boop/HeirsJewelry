@@ -32,6 +32,18 @@ export default async function DiamondPage({ params }: { params: Promise<{ sku: s
       ["Clarity", diamond.clarity],
       ["Lab", diamond.lab],
       ["Measurements", diamond.measurements],
+      ["L/W ratio", diamond.lwRatio?.toFixed(2)],
+      ["Polish", diamond.polish],
+      ["Symmetry", diamond.symmetry],
+      ["Fluorescence", diamond.fluorescence],
+      ["Table", diamond.table !== undefined ? `${diamond.table}%` : undefined],
+      ["Depth", diamond.depth !== undefined ? `${diamond.depth}%` : undefined],
+      [
+        "Girdle",
+        diamond.girdle && (diamond.girdle.length > 1 ? `${diamond.girdle[0]} to ${diamond.girdle.at(-1)}` : diamond.girdle[0]),
+      ],
+      ["Crown angle", diamond.crownAngle !== undefined ? `${diamond.crownAngle}°` : undefined],
+      ["Pavilion angle", diamond.pavilionAngle !== undefined ? `${diamond.pavilionAngle}°` : undefined],
       ["Certificate", diamond.certificate],
     ] as [string, string | undefined][]
   ).filter((row): row is [string, string] => Boolean(row[1]));

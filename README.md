@@ -35,15 +35,23 @@ Inventory is a spreadsheet with these columns (header row required, order doesn'
 |---|---|---|
 | `sku` | yes | Unique ID, e.g. `RD-1013` |
 | `origin` | no | `Natural` (default if blank) or `Lab Grown`. Also accepts `lab`, `lab-grown`, `lab created`, `LG`. |
-| `shape` | no | Round, Oval, Cushion, Princess, Emerald, Pear, Radiant, Marquise, Heart |
+| `shape` | no | Round, Oval, Cushion, Princess, Emerald, Pear, Radiant, Marquise, Heart, Asscher |
 | `carat` | no | Number, e.g. `1.20` |
 | `cut` | no | Ideal, Excellent, Very Good, Good |
 | `color` | no | D through K |
 | `clarity` | no | FL, IF, VVS1, VVS2, VS1, VS2, SI1, SI2 |
 | `price` | yes | USD, `$` and commas allowed |
-| `lab` | no | GIA, IGI, AGS |
+| `lab` | no | GIA, IGI, GCAL, AGS |
 | `certificate` | no | e.g. `GIA 1234567890` |
-| `measurements` | no | e.g. `6.8 x 6.82 x 4.2 mm` |
+| `measurements` | no | e.g. `6.8 x 6.82 x 4.2 mm`. Length, width, height and L/W ratio are worked out from this. |
+| `polish` | no | Excellent, Very Good, Good (or EX, VG, G) |
+| `symmetry` | no | Excellent, Very Good, Good (or EX, VG, G) |
+| `fluorescence` | no | None, Faint, Medium, Strong, Very Strong (lab abbreviations like NON, FNT, MED also work) |
+| `table` | no | Percent, e.g. `57` |
+| `depth` | no | Percent, e.g. `61.8` |
+| `girdle` | no | e.g. `Medium`, `Medium to Slightly Thick`, `M-STK` |
+| `crown_angle` | no | Degrees, e.g. `34.5`. Round only (only round stones are filtered on it). |
+| `pavilion_angle` | no | Degrees, e.g. `40.8`. Round only. |
 | `images` | no | Image URLs or `/diamonds/file.jpg` paths, separated by `\|` |
 | `description` | no | Free text |
 | `available` | no | Blank or `yes` = for sale. `sold` or `no` hides it. |
@@ -52,6 +60,11 @@ Only `sku` and `price` are required; a row missing either is skipped. Any other 
 shows, just without that detail, and won't match a filter on that field. A value that is filled in but not
 recognized (e.g. `Rund`) is treated as blank and logged (Vercel → Logs). Allowed values can be extended in
 `src/data/diamond-types.ts`.
+
+**Filters per shape** (matching rarecarat.com/diamond-search): every shape gets type, carat, price, color, clarity,
+cut, certification, table, depth, L/W ratio, polish, symmetry, fluorescence, length/width/height, girdle and price
+per carat. Round adds the **Ideal** cut grade and **crown / pavilion angle**. The rules live in
+`shapeFilterRules()` in `src/data/diamond-types.ts`.
 
 ### Option A: Google Sheet (recommended)
 
@@ -99,14 +112,22 @@ Use namespace `custom` (the default) and tick **Storefronts access** on each, or
 | Metafield key | Type | Allowed values |
 |---|---|---|
 | `custom.origin` | Single line text | Natural, Lab Grown |
-| `custom.shape` | Single line text | Round, Oval, Cushion, Princess, Emerald, Pear, Radiant, Marquise, Heart |
+| `custom.shape` | Single line text | Round, Oval, Cushion, Princess, Emerald, Pear, Radiant, Marquise, Heart, Asscher |
 | `custom.carat` | Decimal | e.g. 1.02 |
 | `custom.cut` | Single line text | Ideal, Excellent, Very Good, Good |
 | `custom.color` | Single line text | D to K |
 | `custom.clarity` | Single line text | FL, IF, VVS1, VVS2, VS1, VS2, SI1, SI2 |
-| `custom.lab` | Single line text | GIA, IGI, AGS |
+| `custom.lab` | Single line text | GIA, IGI, GCAL, AGS |
 | `custom.certificate` | Single line text | optional |
 | `custom.measurements` | Single line text | optional |
+| `custom.polish` | Single line text | Excellent, Very Good, Good |
+| `custom.symmetry` | Single line text | Excellent, Very Good, Good |
+| `custom.fluorescence` | Single line text | None, Faint, Medium, Strong, Very Strong |
+| `custom.table` | Decimal | percent, e.g. 57 |
+| `custom.depth` | Decimal | percent, e.g. 61.8 |
+| `custom.girdle` | Single line text | e.g. Medium to Slightly Thick |
+| `custom.crown_angle` | Decimal | degrees, round only |
+| `custom.pavilion_angle` | Decimal | degrees, round only |
 
 Tip: in each text definition, add the allowed values as a "Choice list" so you pick from a dropdown and can't
 mistype. Only price is required: a product with missing details still shows, and an unrecognized value is

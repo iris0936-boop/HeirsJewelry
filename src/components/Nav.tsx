@@ -7,61 +7,111 @@ const links = [
   { href: "/custom", label: "Custom" },
 ];
 
+const shopLinks = links.slice(0, 3);
+
+const navText = "text-[11px] uppercase tracking-[0.09em] text-ink transition hover:text-gold";
+
 export function Nav() {
   return (
-    <header className="sticky top-0 z-20 border-b border-stone-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-serif text-xl tracking-wide text-stone-900">
-          Heir’s <span className="text-stone-400">Jewelry</span>
-        </Link>
-        <nav className="flex items-center gap-6 text-sm">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-stone-600 transition hover:text-stone-900">
-              {l.label}
-            </Link>
-          ))}
-          <Link
-            href="/custom"
-            className="rounded-full bg-accent px-4 py-2 font-medium text-stone-900 transition hover:bg-accent-hover"
-          >
-            Book a consult
-          </Link>
-        </nav>
+    <>
+      <div className="bg-olive py-2.5 text-center text-[10px] uppercase tracking-[0.22em] text-[#f7f3e9]">
+        Thoughtfully designed. Forever cherished.
       </div>
-    </header>
+      <header className="sticky top-0 z-20 border-b border-ink/10 bg-cream/95 backdrop-blur">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 py-5 md:px-16 md:py-6">
+          <nav className="hidden items-center gap-[30px] md:flex">
+            {shopLinks.map((l) => (
+              <Link key={l.href} href={l.href} className={navText}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Mobile menu */}
+          <details className="group relative md:hidden">
+            <summary className={`${navText} cursor-pointer list-none`}>Menu</summary>
+            <div className="absolute left-0 top-8 flex w-48 flex-col gap-4 border border-ink/10 bg-cream p-5 shadow-lg">
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} className={navText}>
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </details>
+
+          <Link
+            href="/"
+            className="font-display text-[28px] leading-none tracking-[0.18em] text-ink md:text-[38px]"
+            aria-label="Heir’s Jewelry home"
+          >
+            HEIR’S
+          </Link>
+
+          <nav className="flex items-center justify-end gap-7">
+            <Link href="/custom" className={`${navText} hidden md:inline`}>
+              Custom
+            </Link>
+            <Link href="/custom" className={navText}>
+              Book a consult
+            </Link>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }
 
+const footerHeading = "text-[10px] uppercase tracking-[0.16em] text-[#e3d8c1]";
+const footerLink = "text-xs text-[#d5d0c1] transition hover:text-white";
+
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-stone-200 bg-stone-50">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 text-sm text-stone-600 sm:grid-cols-3 sm:px-6">
-        <div>
-          <p className="font-serif text-lg text-stone-900">Heir’s Jewelry</p>
-          <p className="mt-2">Hand-selected diamonds and custom-designed pieces.</p>
-        </div>
-        <div>
-          <p className="font-medium text-stone-900">Explore</p>
-          <ul className="mt-2 space-y-1">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="hover:text-stone-900">
+    <footer className="bg-olive text-[#d5d0c1]">
+      <div className="mx-auto max-w-[1440px] px-5 pb-7 pt-[60px] md:px-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:justify-between">
+          <div>
+            <p className="font-display text-[54px] leading-[1.1] tracking-[0.15em] text-[#f3eddf]">HEIR’S</p>
+            <p className="mt-5 text-sm leading-[1.65]">
+              Quietly extraordinary.
+              <br />
+              Every day, always.
+            </p>
+          </div>
+          <div className="flex flex-col gap-[13px] lg:items-center">
+            <div className="flex flex-col gap-[13px]">
+              <p className={footerHeading}>Explore</p>
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} className={footerLink}>
                   {l.label}
                 </Link>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col gap-[13px] lg:items-center">
+            <div className="flex flex-col gap-[13px]">
+              <p className={footerHeading}>We’re here to help</p>
+              <Link href="/custom" className={footerLink}>
+                Contact us
+              </Link>
+              <Link href="/custom" className={footerLink}>
+                Book a consult
+              </Link>
+              <p className="text-xs">By appointment</p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-[13px] lg:items-end">
+            <div className="flex flex-col gap-[13px]">
+              <p className={footerHeading}>Get in touch</p>
+              <p className="text-xs">hello@example.com</p>
+              <p className="text-xs">(555) 555-0123</p>
+            </div>
+          </div>
         </div>
-        <div>
-          <p className="font-medium text-stone-900">Contact</p>
-          <p className="mt-2">hello@example.com</p>
-          <p>(555) 555-0123</p>
-          <p>By appointment</p>
+        <div className="mt-[58px] flex flex-col gap-2 border-t border-[#66695e] pt-[22px] text-[10px] sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} Heir’s Jewelry. All rights reserved.</p>
+          <p className="tracking-[0.07em]">UNITED STATES · USD $</p>
         </div>
       </div>
-      <p className="pb-8 text-center text-xs text-stone-400">
-        © {new Date().getFullYear()} Heir’s Jewelry
-      </p>
     </footer>
   );
 }

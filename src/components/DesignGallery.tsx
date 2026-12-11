@@ -4,8 +4,14 @@ import { useState } from "react";
 import { DESIGN_CATEGORIES, type Design, type DesignCategory } from "@/data/designs";
 import { DesignCard } from "./DesignCard";
 
-export function DesignGallery({ designs }: { designs: Design[] }) {
-  const [category, setCategory] = useState<DesignCategory | "All">("All");
+export function DesignGallery({
+  designs,
+  initialCategory = "All",
+}: {
+  designs: Design[];
+  initialCategory?: DesignCategory | "All";
+}) {
+  const [category, setCategory] = useState<DesignCategory | "All">(initialCategory);
   const shown = category === "All" ? designs : designs.filter((d) => d.category === category);
 
   return (

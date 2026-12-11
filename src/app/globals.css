@@ -3,6 +3,22 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  /* Editorial palette (landing page, nav, footer) from the Figma storefront design. */
+  --color-cream: #f8f5ef; /* page background */
+  --color-sand: #efece4; /* alternate section background */
+  --color-linen: #e8e1d5; /* gifting section background */
+  --color-ink: #302d27; /* headings, primary text, dark button */
+  --color-olive: #373a30; /* announcement bar and footer */
+  --color-gold: #80643c; /* eyebrows and text links */
+  --color-muted: #71695e; /* body copy */
+  --color-taupe: #625d53; /* secondary text on the diamond finder */
+  --color-paper: #fffcf7; /* panels, inputs, unselected chips */
+  --color-line: #ddd5c8; /* hairline borders */
+  --color-chip: #fbf8f1; /* unselected shape tiles */
+  --color-selected: #efe7d8; /* selected shape tile */
+  --color-tint: #f4eee3; /* shape-specific filter box */
 
   /* Brand accent. Change these three values to retheme the whole site. */
   --color-accent: #f9bbbf;

@@ -1,120 +1,225 @@
+import Image from "next/image";
 import Link from "next/link";
-import { getDiamonds, SHAPES } from "@/data/diamonds";
-import { designs } from "@/data/designs";
-import { DiamondCard } from "@/components/DiamondCard";
-import { ShapeIcon } from "@/components/ShapeIcon";
-import { DesignCard } from "@/components/DesignCard";
+import { getDesign, type Design } from "@/data/designs";
+import { formatPrice } from "@/data/diamond-types";
+import { NewsletterForm } from "@/components/NewsletterForm";
 
-// Re-check inventory every 60s (keep in sync with INVENTORY_REVALIDATE_SECONDS).
-export const revalidate = 60;
+// Landing page, built from the "Jewelry storefront" Figma design.
+// Photos live in /public/home. Replace any of them with your own product photography.
 
-export default async function Home() {
-  const featured = (await getDiamonds()).slice(0, 3);
-  const featuredDesigns = designs.slice(0, 4);
+const eyebrow = "text-[10px] uppercase tracking-[0.2em] text-gold";
+const textLink = "whitespace-pre text-[11px] uppercase tracking-[0.12em] text-gold transition hover:text-ink";
+const underlinedLink = `${textLink} underline underline-offset-4`;
+
+const categories = [
+  { label: "Necklaces", href: "/designs?category=Pendants", image: "/home/necklaces.png" },
+  { label: "Earrings", href: "/designs?category=Earrings", image: "/home/earrings.png" },
+  { label: "Rings", href: "/designs?category=Engagement%20Rings", image: "/home/rings.png" },
+];
+
+// One design per category. The photo is used until the design has its own image.
+const signatures: { slug: string; fallbackImage: string }[] = [
+  { slug: "bezel-pendant", fallbackImage: "/home/necklaces.png" },
+  { slug: "martini-studs", fallbackImage: "/home/earrings.png" },
+  { slug: "classic-solitaire", fallbackImage: "/home/rings.png" },
+  { slug: "tennis-bracelet", fallbackImage: "/home/bracelet.png" },
+];
+
+export default function Home() {
+  const signaturePieces = signatures
+    .map(({ slug, fallbackImage }) => {
+      const design = getDesign(slug);
+      return design ? { design, image: design.images[0] ?? fallbackImage } : null;
+    })
+    .filter((p): p is { design: Design; image: string } => p !== null);
 
   return (
-    <>
+    <div className="bg-cream text-ink">
       {/* Hero */}
-      <section className="bg-accent-soft">
-        <div className="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6">
-          <p className="text-sm uppercase tracking-[0.2em] text-stone-500">Certified diamonds · Custom design</p>
-          <h1 className="mx-auto mt-4 max-w-3xl font-serif text-5xl leading-tight text-stone-900 sm:text-6xl">
-            Find your diamond. Design the piece around it.
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-stone-600">
-            Every stone in our collection is hand-selected and certified. Pick the one you love, then work with us
-            to create a setting that is entirely yours.
-          </p>
-          <div className="mt-10 flex justify-center gap-4">
-            <Link href="/ring-builder" className="btn-accent">
-              Build your ring
-            </Link>
+      <section className="mx-auto grid max-w-[1440px] lg:grid-cols-[650fr_790fr]">
+        <div className="flex flex-col justify-between gap-16 px-5 pb-12 pt-14 md:px-16 lg:min-h-[660px] lg:pb-[70px] lg:pl-20 lg:pr-[50px] lg:pt-[92px]">
+          <div className="flex flex-col items-start gap-[25px]">
+            <p className={eyebrow}>The Everyday Heirlooms Collection</p>
+            <h1 className="font-display text-[56px] leading-[0.98] sm:text-[72px] xl:text-[87px]">
+              A little gold.
+              <br />
+              A part of you.
+            </h1>
+            <p className="max-w-[380px] text-[15px] leading-[1.7] text-muted">
+              Quietly extraordinary jewelry for the moments that make a life. Find the pieces that feel like you.
+            </p>
             <Link
               href="/designs"
-              className="rounded-full border border-stone-300 px-6 py-3 text-stone-900 hover:border-stone-900"
+              className="whitespace-pre bg-ink px-7 py-[18px] text-[11px] uppercase tracking-[0.15em] text-[#fbf8f2] transition hover:bg-olive"
             >
-              See our designs
+              {"Explore the collection  ↗"}
             </Link>
           </div>
+          <p className="whitespace-pre text-[10px] uppercase tracking-[0.13em] text-gold">
+            {"01 / 03    ———    Made to become yours"}
+          </p>
+        </div>
+        <div className="relative h-[420px] sm:h-[560px] lg:h-[660px]">
+          <Image
+            src="/home/hero.png"
+            alt="Woman in golden-hour light wearing a fine gold pendant"
+            fill
+            priority
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            className="object-cover"
+          />
         </div>
       </section>
 
-      {/* Shop by shape */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <h2 className="text-center font-serif text-3xl text-stone-900">Shop by shape</h2>
-        <div className="mt-10 grid grid-cols-3 gap-4 sm:grid-cols-5 lg:grid-cols-9">
-          {SHAPES.map((s) => (
-            <Link
-              key={s}
-              href={`/diamonds?shape=${s}`}
-              className="flex flex-col items-center gap-2 rounded-2xl border border-stone-200 p-4 text-sm text-stone-600 transition hover:border-accent hover:bg-accent-soft hover:text-stone-900"
-            >
-              <ShapeIcon shape={s} className="h-10 w-10" />
-              {s}
-            </Link>
-          ))}
-        </div>
+      {/* Brand introduction */}
+      <section className="flex flex-col items-center gap-5 px-5 pb-[68px] pt-[70px] text-center">
+        <p className={eyebrow}>The beauty is in the everyday</p>
+        <p className="font-display text-[30px] leading-[1.1] sm:text-[39px] sm:leading-[1.03]">
+          Not saved for a special occasion.
+          <br />
+          Made to make every day feel like one.
+        </p>
       </section>
 
-      {/* Featured diamonds */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="mb-8 flex items-end justify-between">
-          <div>
-            <h2 className="font-serif text-3xl text-stone-900">Featured diamonds</h2>
-            <p className="mt-2 text-stone-600">A few of our current favorites.</p>
-          </div>
-          <Link href="/diamonds" className="text-sm text-stone-600 underline-offset-4 hover:underline">
-            View all →
+      {/* Shop by category */}
+      <section className="mx-auto max-w-[1440px] px-5 pb-[84px] pt-6 md:px-16">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="font-display text-[40px] leading-[1.1] sm:text-[48px]">Find your everyday.</h2>
+          <Link href="/designs" className={textLink}>
+            {"Shop all jewelry  ↗"}
           </Link>
         </div>
-        <div className="grid gap-5 sm:grid-cols-3">
-          {featured.map((d) => (
-            <DiamondCard key={d.sku} diamond={d} />
-          ))}
-        </div>
-      </section>
-
-      {/* Designs */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="mb-8 flex items-end justify-between">
-          <div>
-            <h2 className="font-serif text-3xl text-stone-900">Designs we can create</h2>
-            <p className="mt-2 text-stone-600">Starting points. Every piece is made to order.</p>
-          </div>
-          <Link href="/designs" className="text-sm text-stone-600 underline-offset-4 hover:underline">
-            View all →
-          </Link>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredDesigns.map((d) => (
-            <DesignCard key={d.slug} design={d} />
-          ))}
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="mt-12 bg-stone-900 text-stone-100">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-          <h2 className="text-center font-serif text-3xl">How custom works</h2>
-          <div className="mt-12 grid gap-10 sm:grid-cols-3">
-            {[
-              ["1. Choose a stone", "Browse our inventory or tell us what you are looking for and we will source it."],
-              ["2. Design together", "Start from one of our designs or a sketch. We refine it with you and produce a 3D render."],
-              ["3. We craft it", "Your piece is made by hand and delivered in 3 to 5 weeks."],
-            ].map(([t, d]) => (
-              <div key={t}>
-                <p className="font-serif text-xl">{t}</p>
-                <p className="mt-3 text-stone-300">{d}</p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+          {categories.map((c) => (
+            <Link key={c.label} href={c.href} className="group flex flex-col gap-[18px]">
+              <div className="relative aspect-[421/395] overflow-hidden">
+                <Image
+                  src={c.image}
+                  alt={c.label}
+                  fill
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                />
               </div>
+              <div className="flex items-start justify-between font-display leading-[1.1]">
+                <span className="text-[28px]">{c.label}</span>
+                <span className="text-[22px] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Signature pieces */}
+      <section className="bg-sand">
+        <div className="mx-auto max-w-[1440px] px-5 pb-[72px] pt-[65px] md:px-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-col gap-3">
+              <p className={eyebrow}>The pieces you come back to</p>
+              <h2 className="font-display text-[40px] leading-[1.1] sm:text-[48px]">Signatures, for a reason.</h2>
+            </div>
+            <Link href="/designs" className={textLink}>
+              {"Discover the edit  ↗"}
+            </Link>
+          </div>
+          <div className="mt-[30px] grid grid-cols-2 gap-5 lg:grid-cols-4">
+            {signaturePieces.map(({ design, image }) => (
+              <Link key={design.slug} href={`/designs/${design.slug}`} className="group flex flex-col gap-4">
+                <div className="relative aspect-[313/332] overflow-hidden">
+                  <Image
+                    src={image}
+                    alt={design.name}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-col gap-[5px] leading-[1.5]">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-sm">{design.name}</p>
+                    {design.startingPrice ? (
+                      <p className="shrink-0 text-[13px]">from {formatPrice(design.startingPrice)}</p>
+                    ) : null}
+                  </div>
+                  <p className="text-[11px] text-[#756d61]">{design.metal}</p>
+                </div>
+              </Link>
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <Link href="/custom" className="btn-accent">
-              Start a custom piece
+        </div>
+      </section>
+
+      {/* Our story */}
+      <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-[90px] md:px-16 lg:grid-cols-[610px_1fr] lg:gap-[100px]">
+        <div className="relative aspect-[610/540]">
+          <Image
+            src="/home/atelier.png"
+            alt="Hands wearing gold rings resting on linen"
+            fill
+            sizes="(min-width: 1024px) 610px, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-col items-start gap-7">
+          <p className={eyebrow}>A quieter kind of luxury</p>
+          <h2 className="font-display text-[44px] leading-[1.1] sm:text-[54px]">
+            More than a piece.
+            <br />
+            Part of your story.
+          </h2>
+          <div className="max-w-[350px] space-y-[1.65em] text-[15px] leading-[1.65] text-muted">
+            <p>
+              The necklace you never take off. The ring that marks a new beginning. The earrings that feel like a
+              signature.
+            </p>
+            <p>We believe the most beautiful jewelry is the kind you live in — and the kind that lives with you.</p>
+          </div>
+          <Link href="/custom" className={underlinedLink}>
+            {"Design a piece with us  ↗"}
+          </Link>
+        </div>
+      </section>
+
+      {/* Gifting */}
+      <section className="bg-linen">
+        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+          <div className="flex flex-col items-start justify-center gap-[25px] px-5 py-16 md:px-16 lg:min-h-[480px] lg:pl-[100px] lg:pr-[70px]">
+            <p className={eyebrow}>Little box. Endless meaning.</p>
+            <h2 className="font-display text-[44px] leading-[1.1] sm:text-[54px]">
+              For someone special.
+              <br />
+              Especially you.
+            </h2>
+            <p className="text-[15px] leading-[1.65] text-muted">
+              A thoughtful gesture. A beautiful beginning.
+              <br />
+              Discover jewelry that says it all.
+            </p>
+            <Link href="/designs" className={underlinedLink}>
+              {"Explore the gifting edit  ↗"}
             </Link>
+          </div>
+          <div className="relative h-[360px] lg:h-[480px]">
+            <Image
+              src="/home/gifting.png"
+              alt="Gift box tied with ribbon beside a fine gold necklace"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
-    </>
+
+      {/* Newsletter */}
+      <section className="flex flex-col items-center gap-[17px] px-5 py-[72px] text-center">
+        <p className={eyebrow}>Let’s stay close</p>
+        <h2 className="font-display text-[36px] leading-[1.1] sm:text-[44px]">A little Heir’s in your inbox.</h2>
+        <p className="text-[13px] leading-[1.65] text-muted">
+          New collections, considered stories, and things worth keeping.
+        </p>
+        <NewsletterForm />
+      </section>
+    </div>
   );
 }

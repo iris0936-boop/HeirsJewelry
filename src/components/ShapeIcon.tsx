@@ -15,6 +15,8 @@ const paths: Record<Shape, string> = {
   Marquise: "M20 3 C30 12 32 18 32 20 C32 22 30 28 20 37 C10 28 8 22 8 20 C8 18 10 12 20 3 Z M20 3 L20 37",
   Heart:
     "M20 36 C8 27 4 21 4 14 C4 8 8 5 12.5 5 C16 5 18.5 7 20 10 C21.5 7 24 5 27.5 5 C32 5 36 8 36 14 C36 21 32 27 20 36 Z M20 10 L20 36 M20 10 L8 20 M20 10 L32 20",
+  Asscher:
+    "M12 5 H28 L35 12 V28 L28 35 H12 L5 28 V12 Z M14 10 H26 L30 14 V26 L26 30 H14 L10 26 V14 Z M5 12 L10 14 M35 12 L30 14 M5 28 L10 26 M35 28 L30 26 M12 5 L14 10 M28 5 L26 10 M12 35 L14 30 M28 35 L26 30",
 };
 
 export function ShapeIcon({ shape, className = "h-8 w-8" }: { shape: Shape; className?: string }) {
